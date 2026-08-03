@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --filter @redcell/llm test)",
+      "Bash(pnpm llm:validate)"
+    ]
+  }
+}

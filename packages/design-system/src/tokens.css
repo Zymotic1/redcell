@@ -1,0 +1,159 @@
+/* ============================================================================
+ * @redcell/design-system — token architecture (design-system/CLAUDE.md)
+ * Three tiers:
+ *   1. Primitive  — raw scales (never referenced by components)
+ *   2. Semantic   — role tokens the app/components use
+ *   3. Brand      — the tiny override set a customer swaps to re-skin (white-label)
+ * Light + dark are both first-class and must meet WCAG AA.
+ * ==========================================================================*/
+
+:root {
+  /* ── 1. PRIMITIVE ─────────────────────────────────────────────────────── */
+  --graphite-950: #0b0f19;
+  --graphite-900: #121824;
+  --graphite-850: #161e2c;
+  --graphite-800: #1e293b;
+  --graphite-700: #172032;
+  --graphite-100: #e2e6ee;
+  --graphite-050: #f0f2f7;
+  --paper: #f6f7fb;
+  --white: #ffffff;
+
+  --ink-50: #f8fafc;
+  --ink-200: #c3ccdb;
+  --ink-400: #7e8a9c;
+  --ink-700: #44506a;
+  --ink-900: #1b2230;
+
+  --indigo-400: #818cf8;
+  --indigo-500: #6366f1;
+  --indigo-600: #5b57d6;
+
+  --red-500: #ef4a52;
+  --amber-500: #f59e0b;
+  --yellow-500: #eab308;
+  --emerald-500: #10b981;
+  --slate-500: #64748b;
+
+  --red-600: #dc2626;
+  --orange-600: #ea580c;
+  --yellow-600: #ca8a04;
+  --emerald-600: #059669;
+
+  /* ── 3. BRAND (white-label override tier) ─────────────────────────────── */
+  --brand-accent: var(--indigo-500);
+  --brand-accent-2: var(--indigo-400);
+  --brand-name: 'RedCell';
+
+  /* ── Shape / type primitives ──────────────────────────────────────────── */
+  --r: 12px;
+  --r-sm: 8px;
+  --sans: 'Inter', 'Inter var', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --space: 8px; /* 8px grid */
+}
+
+/* ── 2. SEMANTIC — light (default) ──────────────────────────────────────── */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--paper);
+  --surface: var(--white);
+  --surface-2: var(--graphite-050);
+  --surface-3: var(--graphite-100);
+  --border: var(--graphite-100);
+  --border-soft: #edeff4;
+
+  --head: var(--graphite-950);
+  --text: var(--ink-900);
+  --text-2: var(--ink-700);
+  --muted: #6b7488;
+
+  --accent: var(--brand-accent);
+  --accent-2: var(--brand-accent-2);
+  --accent-wash: #ececfc;
+  --on-accent: #ffffff;
+
+  /* severity (data, never brand) */
+  --sev-critical: var(--red-600);
+  --sev-high: var(--orange-600);
+  --sev-medium: var(--yellow-600);
+  --sev-low: var(--emerald-600);
+  --sev-info: var(--slate-500);
+
+  /* state */
+  --success: var(--emerald-600);
+  --warning: var(--yellow-600);
+  --danger: var(--red-600);
+  --info: var(--slate-500);
+
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 18px rgba(16, 24, 40, 0.05);
+  --card-grad: none;
+}
+
+/* ── 2. SEMANTIC — dark ─────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: var(--graphite-950);
+    --surface: var(--graphite-900);
+    --surface-2: var(--graphite-850);
+    --surface-3: var(--graphite-800);
+    --border: var(--graphite-800);
+    --border-soft: var(--graphite-700);
+
+    --head: var(--white);
+    --text: var(--ink-50);
+    --text-2: var(--ink-200);
+    --muted: var(--ink-400);
+
+    --accent: var(--brand-accent);
+    --accent-2: var(--brand-accent-2);
+    --accent-wash: rgba(99, 102, 241, 0.14);
+
+    --sev-critical: var(--red-500);
+    --sev-high: var(--amber-500);
+    --sev-medium: var(--yellow-500);
+    --sev-low: var(--emerald-500);
+    --sev-info: var(--slate-500);
+
+    --success: var(--emerald-500);
+    --warning: var(--amber-500);
+    --danger: var(--red-500);
+    --info: var(--slate-500);
+
+    --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 1px 2px rgba(0, 0, 0, 0.5),
+      0 12px 30px -16px rgba(0, 0, 0, 0.8);
+    --card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0) 44%);
+  }
+}
+
+/* Explicit dark override (theme toggle stamps data-theme="dark") */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--graphite-950);
+  --surface: var(--graphite-900);
+  --surface-2: var(--graphite-850);
+  --surface-3: var(--graphite-800);
+  --border: var(--graphite-800);
+  --border-soft: var(--graphite-700);
+  --head: var(--white);
+  --text: var(--ink-50);
+  --text-2: var(--ink-200);
+  --muted: var(--ink-400);
+  --accent: var(--brand-accent);
+  --accent-2: var(--brand-accent-2);
+  --accent-wash: rgba(99, 102, 241, 0.14);
+  --sev-critical: var(--red-500);
+  --sev-high: var(--amber-500);
+  --sev-medium: var(--yellow-500);
+  --sev-low: var(--emerald-500);
+  --sev-info: var(--slate-500);
+  --success: var(--emerald-500);
+  --warning: var(--amber-500);
+  --danger: var(--red-500);
+  --info: var(--slate-500);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 30px -16px rgba(0, 0, 0, 0.8);
+  --card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0) 44%);
+}

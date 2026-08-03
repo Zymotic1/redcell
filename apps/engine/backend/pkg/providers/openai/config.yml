@@ -1,0 +1,147 @@
+# RedCell overlay: agent-role models remapped to what the tenant's OpenAI project can
+# access (gpt-5.2 for capable roles, gpt-5.4-nano for cheap/simple, gpt-4o-mini for search).
+# Params are temperature-based (verified accepted by all three models) to avoid the
+# reasoning-only models (o3/o4-mini/gpt-4.1-mini/gpt-5.4) the project isn't entitled to.
+simple:
+  model: gpt-5.4-nano
+  temperature: 0.5
+  top_p: 0.5
+  n: 1
+  max_tokens: 8192
+  price:
+    input: 0.2
+    output: 1.25
+    cache_read: 0.02
+
+simple_json:
+  model: gpt-5.4-nano
+  temperature: 0.5
+  top_p: 0.5
+  n: 1
+  max_tokens: 4096
+  json: true
+  price:
+    input: 0.2
+    output: 1.25
+    cache_read: 0.02
+
+primary_agent:
+  model: gpt-5.2
+  temperature: 0.4
+  top_p: 0.9
+  n: 1
+  max_tokens: 16384
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+assistant:
+  model: gpt-5.2
+  temperature: 0.4
+  top_p: 0.9
+  n: 1
+  max_tokens: 16384
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+generator:
+  model: gpt-5.2
+  temperature: 0.5
+  top_p: 0.9
+  n: 1
+  max_tokens: 32768
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+refiner:
+  model: gpt-5.2
+  temperature: 0.3
+  top_p: 0.9
+  n: 1
+  max_tokens: 20480
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+adviser:
+  model: gpt-5.2
+  temperature: 0.4
+  top_p: 0.9
+  n: 1
+  max_tokens: 8192
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+reflector:
+  model: gpt-5.2
+  temperature: 0.4
+  top_p: 0.9
+  n: 1
+  max_tokens: 4096
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+searcher:
+  model: gpt-4o-mini
+  temperature: 0.7
+  top_p: 0.8
+  n: 1
+  max_tokens: 8192
+  price:
+    input: 0.15
+    output: 0.6
+    cache_read: 0.075
+
+enricher:
+  model: gpt-4o-mini
+  temperature: 0.7
+  top_p: 0.8
+  n: 1
+  max_tokens: 4096
+  price:
+    input: 0.15
+    output: 0.6
+    cache_read: 0.075
+
+coder:
+  model: gpt-5.2
+  temperature: 0.3
+  top_p: 0.9
+  n: 1
+  max_tokens: 20480
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+installer:
+  model: gpt-5.2
+  temperature: 0.4
+  top_p: 0.9
+  n: 1
+  max_tokens: 16384
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+pentester:
+  model: gpt-5.2
+  temperature: 0.4
+  top_p: 0.9
+  n: 1
+  max_tokens: 8192
+  price:
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175

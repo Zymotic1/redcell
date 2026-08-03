@@ -1,0 +1,35 @@
+{
+  "name": "@redcell/control-plane",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "tsx scripts/migrate.ts",
+    "serve": "tsx src/server.ts",
+    "llm:validate": "tsx scripts/llm-validate.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "prettier --check src scripts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0",
+    "@fastify/cors": "^10.0.1",
+    "@redcell/compliance": "workspace:*",
+    "@redcell/evidence": "workspace:*",
+    "@redcell/llm": "workspace:*",
+    "@redcell/orchestration": "workspace:*",
+    "@redcell/policy": "workspace:*",
+    "@redcell/sessions": "workspace:*",
+    "@supabase/supabase-js": "^2.46.1",
+    "fastify": "^5.1.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/pg": "^8.11.10",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  }
+}

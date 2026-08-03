@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm exec *)",
+      "Bash(pnpm test *)",
+      "Bash(python -)",
+      "Bash(pnpm --filter @redcell/policy test)",
+      "Bash(pnpm --filter @redcell/control-plane test)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)"
+    ]
+  }
+}

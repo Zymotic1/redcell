@@ -1,0 +1,25 @@
+{
+  "name": "redcell-platform",
+  "version": "0.0.0",
+  "private": true,
+  "description": "RedCell — agentic offensive-security platform (monorepo root)",
+  "type": "module",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @redcell/web dev",
+    "db:migrate": "pnpm --filter @redcell/control-plane migrate",
+    "db:test": "pnpm --filter @redcell/control-plane test"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3"
+  },
+  "packageManager": "pnpm@10.10.0"
+}

@@ -1,0 +1,174 @@
+# Cost-optimized agent → model map (RedCell).
+# Only models registered in models.yml are used here (haiku-4-5, sonnet-4-6) so
+# nothing falls back to an unknown model. Prompt caching is enabled globally in
+# anthropic.go (5m TTL), so cached reads bill at ~0.1x.
+#
+# Tiering rationale — reasoning-critical roles (orchestration, generation, code,
+# exploitation) stay on Sonnet 4.6; everything lighter drops to Haiku 4.5.
+#   sonnet-4-6: primary_agent, generator, coder, pentester   ($3 / $15)
+#   haiku-4-5 : everything else                              ($1 / $5)
+# generator was Opus 4.5 ($5/$25) — the single biggest line item — now Sonnet 4.6.
+
+simple:
+  model: claude-haiku-4-5
+  temperature: 0.5
+  n: 1
+  max_tokens: 8192
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+simple_json:
+  model: claude-haiku-4-5
+  temperature: 0.5
+  n: 1
+  max_tokens: 4096
+  json: true
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+primary_agent:
+  model: claude-sonnet-4-6
+  temperature: 1.0
+  n: 1
+  max_tokens: 16384
+  reasoning:
+    max_tokens: 1024
+  price:
+    input: 3.0
+    output: 15.0
+    cache_read: 0.3
+    cache_write: 3.75
+
+assistant:
+  model: claude-haiku-4-5
+  temperature: 1.0
+  n: 1
+  max_tokens: 16384
+  reasoning:
+    max_tokens: 1024
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+generator:
+  model: claude-sonnet-4-6
+  temperature: 1.0
+  n: 1
+  max_tokens: 32768
+  reasoning:
+    max_tokens: 4096
+  price:
+    input: 3.0
+    output: 15.0
+    cache_read: 0.3
+    cache_write: 3.75
+
+refiner:
+  model: claude-haiku-4-5
+  temperature: 1.0
+  n: 1
+  max_tokens: 20480
+  reasoning:
+    max_tokens: 1024
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+adviser:
+  model: claude-haiku-4-5
+  temperature: 1.0
+  n: 1
+  max_tokens: 8192
+  reasoning:
+    max_tokens: 4096
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+reflector:
+  model: claude-haiku-4-5
+  temperature: 0.7
+  n: 1
+  max_tokens: 4096
+  reasoning:
+    max_tokens: 1024
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+searcher:
+  model: claude-haiku-4-5
+  temperature: 1.0
+  n: 1
+  max_tokens: 8192
+  reasoning:
+    max_tokens: 1024
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+enricher:
+  model: claude-haiku-4-5
+  temperature: 1.0
+  n: 1
+  max_tokens: 4096
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+coder:
+  model: claude-sonnet-4-6
+  temperature: 1.0
+  n: 1
+  max_tokens: 20480
+  reasoning:
+    max_tokens: 2048
+  price:
+    input: 3.0
+    output: 15.0
+    cache_read: 0.3
+    cache_write: 3.75
+
+installer:
+  model: claude-haiku-4-5
+  temperature: 1.0
+  n: 1
+  max_tokens: 16384
+  reasoning:
+    max_tokens: 1024
+  price:
+    input: 1.0
+    output: 5.0
+    cache_read: 0.1
+    cache_write: 1.25
+
+pentester:
+  model: claude-sonnet-4-6
+  temperature: 1.0
+  n: 1
+  max_tokens: 8192
+  reasoning:
+    max_tokens: 1024
+  price:
+    input: 3.0
+    output: 15.0
+    cache_read: 0.3
+    cache_write: 3.75

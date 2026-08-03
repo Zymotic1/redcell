@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "noEmit": true,
+    "paths": {
+      "@redcell/design-system": ["../../packages/design-system/src/index.ts"],
+      "@redcell/config": ["../../packages/config/src/index.ts"],
+      "@redcell/policy": ["../../packages/policy/src/index.ts"],
+      "@redcell/llm": ["../../packages/llm/src/index.ts"],
+      "@redcell/compliance": ["../../packages/compliance/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}
